@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use IntelliProfiler in your research, please cite the original publication and report the software version or commit used."
+title: "IntelliProfiler 2.1"
+type: software
+version: "2.1.0"
+date-released: "2026-11-29"
+authors:
+  - family-names: Ochi
+    given-names: Shohei
+  - family-names: Azuma
+    given-names: Masashi
+repository-code: "https://github.com/IntelliProfiler/IntelliProfiler2.0"
+url: "https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.0"
+license: MIT
+preferred-citation:
+  type: article
+  title: "IntelliProfiler 2.0: An integrated R pipeline for long-term home-cage behavioral profiling in group-housed mice using eeeHive 2D"
+  authors:
+    - family-names: Ochi
+      given-names: Shohei
+    - family-names: Azuma
+      given-names: Masashi
+    - family-names: Hara
+      given-names: Iori
+    - family-names: Inada
+      given-names: Hitoshi
+    - family-names: Takabayashi
+      given-names: Kento
+    - family-names: Osumi
+      given-names: Noriko
+  journal: "Journal of Neuroscience Methods"
+  year: 2026
+  volume: 433
+  start: 110816
+  doi: "10.1016/j.jneumeth.2026.110816"
