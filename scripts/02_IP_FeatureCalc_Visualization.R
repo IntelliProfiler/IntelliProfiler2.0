@@ -5,6 +5,7 @@
 # Version history:
 #   v1.1 - 2025-01-20 - Shohei Ochi, Masashi Azuma
 #   v1.2 - 2026-03-31 - Shohei Ochi, Masashi Azuma
+#   v1.3 - 2026-11-29 - IP2.1: exclude travel across hourly interval boundaries
 ###########################################
 # ================================================
 #  Generate Hourly TD, IID, and CCR
@@ -63,13 +64,13 @@ write.table(tibble(Short_ID = short_ids, Original_ID = original_ids),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
 # --- 2. Hourly travel distance calculation ---
+# Calculate steps within each UTC hour; cross-hour steps are excluded.
 hourly_td <- all_data %>%
-  group_by(ID) %>%
-  arrange(Date) %>%
-  mutate(Dist = sqrt((X - lag(X, default = first(X)))^2 +
-                       (Y - lag(Y, default = first(Y)))^2) * 5,
-         Hour = floor_date(Date, "hour")) %>%
+  mutate(Hour = floor_date(Date, "hour")) %>%
   group_by(ID, Hour) %>%
+  arrange(Date, .by_group = TRUE) %>%
+  mutate(Dist = sqrt((X - lag(X, default = first(X)))^2 +
+                       (Y - lag(Y, default = first(Y)))^2) * 5) %>%
   summarise(Total_Distance = sum(Dist, na.rm = TRUE), .groups = "drop")
 
 write_xlsx(hourly_td, file.path(out_dir, "Hourly_TD.xlsx"))
