@@ -2,7 +2,22 @@
 
 Notable changes to the IntelliProfiler 2.0 workflow are documented here. Version numbers refer to repository-level releases, independently of individual script revision numbers.
 
+## [v2.1.1](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.1) — 2026-11-29
+
+### Fixed
+
+- Script 02 (v1.4): Restored the original hourly TD calculation used in v2.0.0. Distances are calculated across consecutive positional records for each animal before aggregation by hour. Movements across hourly boundaries are included and assigned to the hour of the later record.
+- Corrected the exclusion of cross-hour movements introduced in v2.1.0, which could underestimate TD.
+
+### Compatibility
+
+- Script 01 (v1.4), including timestamp-based representative position selection, remains unchanged.
+- IID and CCR calculation logic, scripts 03–20, file names, directory structure, and output formats remain unchanged.
+- Users who calculated TD with v2.1.0 should recalculate it using v2.1.1.
+
 ## [v2.1.0](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.0) — 2026-11-29
+
+**Superseded by v2.1.1 due to the hourly TD calculation issue described above.**
 
 ### Changed
 
@@ -11,7 +26,7 @@ Notable changes to the IntelliProfiler 2.0 workflow are documented here. Version
 
 ### Validation and compatibility
 
-- Excel outputs matched those of ShinyIP in the comparison performed by the ShinyIP developer.
+- Excel outputs matched those of ShinyIP in the comparison reported by the ShinyIP developer at that time. This agreement did not establish the correctness of the hourly TD calculation.
 - Scripts 03–20, file names, directory structure, and output formats were retained.
 - Behavioral metric values may differ from those obtained with v2.0.0 because of the revised computational procedures.
 

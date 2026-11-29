@@ -5,7 +5,7 @@
 
 This repository provides the source code for **IntelliProfiler 2.0 and its subsequent updates**, an integrated R-based workflow for analyzing locomotor activity, inter-individual distance, and social proximity in group-housed mice using high-resolution RFID tracking data.
 
-**Current release: [IntelliProfiler 2.1 (v2.1.0)](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.0).**
+**Current release: [IntelliProfiler 2.1.1 (v2.1.1)](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.1).**
 
 IntelliProfiler processes positional data acquired from a commercially available high-resolution RFID floor plate (eeeHive 2D, Phenovance LLC, Japan; Lipp et al., 2024). The workflow generates automated, quantitative behavioral metrics and visualizations for downstream behavioral and statistical analyses.
 
@@ -17,11 +17,12 @@ IntelliProfiler processes positional data acquired from a commercially available
 
 ## Versions and reproducibility
 
-- [v2.1.0](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.0): Updated representative position selection and hourly travel distance (TD) calculation to align with ShinyIP.
+- [v2.1.1](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.1): Retains timestamp-based representative position selection and restores the original hourly travel distance (TD) calculation, including movements across hourly boundaries. Recommended for current analyses.
+- [v2.1.0](https://github.com/IntelliProfiler/IntelliProfiler2.0/releases/tag/v2.1.0): Superseded by v2.1.1. This release introduced timestamp-based position selection but excluded movements across hourly boundaries, which could underestimate TD. Users who calculated TD with v2.1.0 should recalculate it using v2.1.1.
 - [v2.0.0](https://github.com/IntelliProfiler/IntelliProfiler2.0/tree/v2.0.0): Pre-v2.1 baseline, including a post-publication refinement of board numbering and coordinate assignment to simplify raw log file selection.
 - [Publication-era code snapshot](https://github.com/IntelliProfiler/IntelliProfiler2.0/tree/e68589c73edf6bb334981dfdb58e02bba1b4b198): Earlier implementation associated with the published IntelliProfiler 2.0 workflow. The legacy board mapping requires the corresponding file-selection order; see [CHANGELOG.md](CHANGELOG.md).
 
-For the data tested, the revised board mapping in v2.0.0 produces identical positional data to the earlier implementation when the corresponding legacy file-selection order is used. In contrast, v2.1.0 introduces computational changes that may affect behavioral metric values.
+For the data tested, the revised board mapping in v2.0.0 produces identical positional data to the earlier implementation when the corresponding legacy file-selection order is used. In v2.1.1, the behavioral metric calculation logic is restored to that of v2.0.0. However, the updated representative position selection may affect behavioral metric values when raw logs are reprocessed.
 
 For reproducible analyses, use a specific tag or commit and report the version used rather than referring only to the current `main` branch. See [CHANGELOG.md](CHANGELOG.md) for details.
 
