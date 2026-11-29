@@ -6,6 +6,7 @@
 #   v1.1 - 2025-01-20 - Shohei Ochi, Masashi Azuma
 #   v1.2 - 2026-03-31 - Shohei Ochi, Masashi Azuma
 #   v1.3 - 2026-11-01 - Clarify board positions and coordinate mapping
+#   v1.4 - 2026-11-29 - IP2.1: select per-second positions by detection timestamp
 ###########################################
 # install.packages(c("dplyr","tidyr","lubridate","doParallel","openxlsx","readr","purrr","foreach"))
 
@@ -40,8 +41,8 @@ import_IP1_data <- function(filePaths, boards) {
         Position = as.integer(Position),   
         Board = board,                     
         ID = gsub(",", "_", ID),           
-        Date = as.POSIXct(Date, format = "%Y-%m-%d %H:%M:%OS", tz = "UTC"),
-        Date = floor_date(Date, unit = "second")
+        Timestamp = as.POSIXct(Date, format = "%Y-%m-%d %H:%M:%OS", tz = "UTC"),
+        Date = floor_date(Timestamp, unit = "second")
       )
     data[[i]] <- df
   }
@@ -67,15 +68,15 @@ boards <- c(1, 2, 3, 4)
 
 df <- import_IP1_data(filePaths, boards)
 
+# Select the earliest detection within each second and ID.
+# Exact ties follow ShinyIP fast-import order: board selection, then antenna.
 df <- df %>%
   separate_rows(ID, sep = "_") %>%
-  arrange(Date, ID)
-
-df <- df %>%
-  arrange(Date, ID) %>%
+  arrange(Date, ID, Timestamp, Board, Position) %>%
   group_by(Date, ID) %>%
   slice(1) %>%
-  ungroup()
+  ungroup() %>%
+  select(-Timestamp)
 
 df <- df %>%
   group_split(ID) %>%
